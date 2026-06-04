@@ -1,0 +1,15 @@
+#!/bin/bash
+apt-get update -y
+apt-get install -y mariadb-server
+
+# Autoriser les connexions réseau (par défaut MariaDB n'écoute que sur localhost)
+sed -i 's/^bind-address.*/bind-address = 0.0.0.0/' /etc/mysql/mariadb.conf.d/50-server.cnf
+systemctl restart mariadb
+
+# Création de la base, de l'utilisateur applicatif et des droits
+mysql <<SQL
+CREATE DATABASE company_db;
+CREATE USER 'appuser'@'10.0.%' IDENTIFIED BY '${db_password}';
+GRANT ALL PRIVILEGES ON company_db.* TO 'appuser'@'10.0.%';
+FLUSH PRIVILEGES;
+SQL

@@ -1,0 +1,14 @@
+# Terraform state (contient des secrets)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+
+# Variables (IP perso, mots de passe)
+terraform.tfvars
+*.auto.tfvars
+
+# Clés SSH — NE JAMAIS pousser sur un repo public
+*.pem
+aws-key*
